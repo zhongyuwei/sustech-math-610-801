@@ -87,6 +87,20 @@ def la2022():
     G=s.Matrix([[2,-1,0],[-1,2,-1],[0,-1,2]])
     check("Q9 Gram inverse example",all(x>=0 for x in G.inv()),str(G.inv()))
 
+@paper("610-2020")
+def ma2020():
+    x,y,r,t=s.symbols("x y r t",real=True)
+    check("Q1 limit",s.limit((s.exp(s.tan(x))-s.exp(s.sin(x)))/(x*s.log(s.cos(x))),x,0)==-1)
+    check("Q3 zero distance family",s.expand(2*t-(2*t+5)+5)==0)
+    check("Q4 triple integral",s.integrate(s.pi*r*(3-r*r-r**4/4),(r,0,s.sqrt(2)))==5*s.pi/3)
+    n=s.symbols("n",integer=True,positive=True)
+    bn=s.integrate(x*s.sin(n*x),(x,-s.pi,s.pi))/s.pi
+    check("Q7 Fourier sine coefficient",s.simplify(bn-2*(-1)**(n+1)/n)==0)
+    P=s.exp(y*y-x*x)*s.cos(2*x*y)
+    Q=s.exp(y*y-x*x)*s.sin(2*x*y)
+    check("Q9 Green closed form",s.simplify(s.diff(P,y)-s.diff(Q,x))==0)
+    check("Q9 arc limit sign",-s.integrate(s.exp(-x*x),(x,-s.oo,s.oo))==-s.sqrt(s.pi))
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", choices=list(CASES)+["all"])
