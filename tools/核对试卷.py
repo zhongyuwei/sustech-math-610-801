@@ -121,6 +121,21 @@ def la2021():
     Rx=s.diag(1,-1,-1);Ry=s.diag(-1,1,-1)
     check("Q8 circle counterexample",Rx.det()==Ry.det()==1 and Ry*Rx==s.diag(-1,-1,1) and (Ry*Rx-s.eye(3)).nullspace()==[s.Matrix([0,0,1])])
 
+@paper("610-2019")
+def ma2019():
+    x=s.symbols("x",positive=True)
+    n=s.symbols("n",positive=True)
+    check("Q3 limit",s.limit((s.sin(x)-s.atan(x))/(s.tan(x)-s.sin(x)),x,0)==s.Rational(1,3))
+    check("Q4 logarithmic comparison",s.limit(s.log(s.sin(x))/s.log(x),x,0,dir="+")==1)
+    check("Q7 derivative at zero",s.limit(x*s.sin(1/x),x,0,dir="+")==0)
+    slope=-n*s.sin(1/n)*(2*s.pi*n)/(2*s.pi*n+1/n)
+    check("Q7 secant limit differs",s.limit(slope,n,s.oo)==-1)
+    mp.mp.dps=30
+    for k in [10,100]:
+        a=1/(2*mp.pi*k);b=1/(2*mp.pi*k+mp.mpf(1)/k)
+        actual=(b*b*mp.sin(1/b)-a*a*mp.sin(1/a))/(b-a)
+        check("Q7 numerical counterexample n="+str(k),abs(actual+1)<mp.mpf('0.004'),str(actual))
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", choices=list(CASES)+["all"])

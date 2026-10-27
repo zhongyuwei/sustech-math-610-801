@@ -3,10 +3,12 @@
 import csv
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 root=Path(__file__).resolve().parent.parent
 data=json.loads(Path(sys.argv[1]).read_text())
+today=datetime.now().astimezone().strftime("%Y-%m-%d")
 path=root/"bank/题库.csv"
 with path.open(newline="") as f:
     reader=csv.DictReader(f)
@@ -19,7 +21,7 @@ for update in data["rows"]:
     qid=update["题号"]
     if qid not in byid:
         row={k:"" for k in fields}
-        row.update({"复核":"待复核","来源":"真题","年份":data["paper"].split("-")[1],"科目":data["subject"],"验证状态":"未验证","入库时间":"2026-10-27"})
+        row.update({"复核":"待复核","来源":"真题","年份":data["paper"].split("-")[1],"科目":data["subject"],"验证状态":"未验证","入库时间":today})
         rows.append(row)
         byid[qid]=row
     row=byid[qid]
@@ -40,7 +42,7 @@ marker="逐卷核对 "+data["paper"]
 log=root/"bank/verify_log.md"
 text=log.read_text()
 if marker not in text:
-    text+="\n\n## 2026-10-27 · "+marker+"\n\n- 依据：用户 OCR；未查看 PDF。独立推导先于随卷答案比对（有答案时）。\n- 明细：[逐题推导与问题](<../"+report+">)。\n- 结果："+data["summary"]+"\n- 状态：第一层计算证据与本会话推导；不冒充跨模型独立复核，不改用户复核位。\n"
+    text+="\n\n## "+today+" · "+marker+"\n\n- 依据：用户 OCR；未查看 PDF。独立推导先于随卷答案比对（有答案时）。\n- 明细：[逐题推导与问题](<../"+report+">)。\n- 结果："+data["summary"]+"\n- 状态：第一层计算证据与本会话推导；不冒充跨模型独立复核，不改用户复核位。\n"
     log.write_text(text)
 current=root/"CURRENT.md"
 text=current.read_text()
@@ -57,6 +59,6 @@ worklog=root/"ai/WORK_LOG.md"
 text=worklog.read_text()
 marker="20261027-codex-paper-audit · "+data["paper"]
 if marker not in text:
-    text+="\n\n## 2026-10-27 · "+marker+"\n\n- 客户端 / 模型 / 通道：Codex / GPT-6（精确变体未知）/ 当前会话；CPA 未使用。\n- 范围："+data["paper"]+" OCR 题面、独立推导、随附答案（如有）及题库核对。\n- 结果："+data["summary"]+"\n- 文件："+report+"、bank/题库.csv、bank/verify_log.md、tools/核对试卷.py（计算证据）、CURRENT.md、ai/ 交接日志；其他文件以本次提交具名清单为准。\n- 验证：`/private/tmp/math-paper-audit-env/bin/python tools/核对试卷.py "+data["paper"]+"` 通过；数学证明见逐题报告，未完成跨模型独立校验；未读 PDF。\n- 权限：所有用户复核位和使用记录保留；未更新掌握度；有问题条目仅登记考点、不纳入有效题频。\n- Git：逐卷提交、推送；结果以 Git 记录为准，未执行前不称成功。\n- 下一步："+data["next"]+"。\n"
+    text+="\n\n## "+today+" · "+marker+"\n\n- 客户端 / 模型 / 通道：Codex / GPT-6（精确变体未知）/ 当前会话；CPA 未使用。\n- 范围："+data["paper"]+" OCR 题面、独立推导、随附答案（如有）及题库核对。\n- 结果："+data["summary"]+"\n- 文件："+report+"、bank/题库.csv、bank/verify_log.md、tools/核对试卷.py（计算证据）、CURRENT.md、ai/ 交接日志；其他文件以本次提交具名清单为准。\n- 验证：`/private/tmp/math-paper-audit-env/bin/python tools/核对试卷.py "+data["paper"]+"` 通过；数学证明见逐题报告，未完成跨模型独立校验；未读 PDF。\n- 权限：所有用户复核位和使用记录保留；未更新掌握度；题面有问题条目仅登记考点、不纳入有效题频（仅答案错误不排除自洽题面）。\n- Git：逐卷提交、推送；结果以 Git 记录为准，未执行前不称成功。\n- 下一步："+data["next"]+"。\n"
     worklog.write_text(text)
 print("updated",data["paper"],len(data["rows"]),"rows; total",len(rows))
