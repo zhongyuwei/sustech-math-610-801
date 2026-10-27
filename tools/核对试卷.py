@@ -153,6 +153,24 @@ def la2020():
         A=s.Matrix(n,n,lambda i,j:2 if i==j else (-1 if abs(i-j)==1 else 0))
         check("Q6 det n="+str(n),A.det()==n+1)
 
+@paper("801-2019")
+def la2019():
+    C=s.Matrix([1,s.I])
+    check("Q2 complex counterexample",C.rank()==1 and (C.T*C).rank()==0)
+    x=s.Matrix([1,2,0,-1,3]);y=s.Matrix([2,0,1,1,-1])
+    A=s.eye(5)+x*y.T;den=1+(y.T*x)[0]
+    check("Q4 determinant and inverse",A.det()==den and A*(s.eye(5)-x*y.T/den)==s.eye(5))
+    A=s.Matrix([[1,-3,3],[-2,-6,13],[-1,-4,8]])
+    t=s.symbols("t");N=A-s.eye(3)
+    check("Q5 characteristic and nullities",s.expand(A.charpoly(t).as_expr()-(t-1)**3)==0 and N.rank()==2 and (N*N).rank()==1 and N**3==s.zeros(3))
+    P=s.Matrix([[3,0,1],[1,-2,0],[1,-1,0]])
+    J=s.Matrix([[1,1,0],[0,1,1],[0,0,1]])
+    check("Q5 Jordan basis",P.det()==1 and A*P==P*J)
+    G=s.diag(1,-1);u=s.Matrix([1,1]);v=s.Matrix([1,-1])
+    check("Q7 indefinite zero set not subspace",(u.T*G*u)[0]==(v.T*G*v)[0]==0 and ((u+v).T*G*(u+v))[0]==4)
+    a,b,c,r=s.symbols("a b c r")
+    check("Q8 completion of square",s.expand(c+2*r*b+r*r*a-(c-b*b/a+(r+b/a)**2*a))==0)
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", choices=list(CASES)+["all"])
