@@ -101,6 +101,26 @@ def ma2020():
     check("Q9 Green closed form",s.simplify(s.diff(P,y)-s.diff(Q,x))==0)
     check("Q9 arc limit sign",-s.integrate(s.exp(-x*x),(x,-s.oo,s.oo))==-s.sqrt(s.pi))
 
+@paper("801-2021")
+def la2021():
+    t=s.symbols("t")
+    Ao=s.Matrix([[3,0,8],[3,-1,8],[-2,0,-6]])
+    As=s.Matrix([[-3,0,8],[3,-1,8],[2,0,-6]])
+    Ab=s.Matrix([[3,0,8],[3,-1,6],[-2,0,-5]])
+    check("Q6 problem polynomial",s.expand(Ao.charpoly(t).as_expr()-(t+1)*(t*t+3*t-2))==0)
+    check("Q6 supplied solution polynomial mismatch",s.expand(As.charpoly(t).as_expr()-(t+1)*(t*t+9*t+2))==0 and s.expand(As.charpoly(t).as_expr()-(t+1)**2*(t+2))!=0)
+    check("Q6 old bank polynomial",s.expand(Ab.charpoly(t).as_expr()-(t+1)**3)==0)
+    lp=(-3+s.sqrt(17))/2; lm=(-3-s.sqrt(17))/2
+    def v(l): return s.Matrix([8*l+8,8*l,-5*l-1])
+    P=s.Matrix.hstack(s.Matrix([0,1,0]),v(lp),v(lm))
+    J=s.diag(-1,lp,lm)
+    check("Q6 diagonal Jordan basis",s.simplify(P.det())!=0 and s.simplify(Ao*P-P*J)==s.zeros(3))
+    A=s.Matrix([[0,0,0],[0,0,0],[1,s.I,0]])
+    check("Q2 complex-domain counterexample",A*A.T==A*A==s.zeros(3) and A!=A.T)
+    check("Q4 invalid determinant split",(s.eye(2)+s.ones(2)).det()==3 and s.eye(2).det()+s.ones(2).det()==1)
+    Rx=s.diag(1,-1,-1);Ry=s.diag(-1,1,-1)
+    check("Q8 circle counterexample",Rx.det()==Ry.det()==1 and Ry*Rx==s.diag(-1,-1,1) and (Ry*Rx-s.eye(3)).nullspace()==[s.Matrix([0,0,1])])
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", choices=list(CASES)+["all"])
