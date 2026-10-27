@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-27",
+  "source": "知识库/南科大数学系考研专业课试题回忆版",
+  "destination": "考研数学工程/papers/originals",
+  "files": [
+    {
+      "filename": "南方科技大学数学分析-2019-缺两道题.pdf",
+      "bytes": 599275,
+      "sha256": "816c99e53b98d0ddc2a3b7def10cf22300bc07f6f549b178bfe5913fcb970c8b"
+    },
+    {
+      "filename": "南方科技大学数学分析-2020.pdf",
+      "bytes": 643289,
+      "sha256": "cef7e76a3942f2e812ef862c8ca17e4186e28b57fe8bab465c4738f1ef4bd53b"
+    },
+    {
+      "filename": "南方科技大学数学分析-2022.pdf",
+      "bytes": 603199,
+      "sha256": "b322d4b45354a4aa1151eecee3a13a3546a3c4436dff81e8ab1c954b5fa0db67"
+    },
+    {
+      "filename": "南方科技大学线性代数-2019.pdf",
+      "bytes": 601565,
+      "sha256": "00c3be5630fcbd0a0002842667bfec8ba9d8b2827468a8dc34e9f088321e1b65"
+    },
+    {
+      "filename": "南方科技大学线性代数-2020.pdf",
+      "bytes": 573906,
+      "sha256": "5e032175691ed78cd3ff9c6f0e7f61fdbea6ce7b425f42c9900a941c68f07c4c"
+    },
+    {
+      "filename": "南方科技大学线性代数-2021-答案.pdf",
+      "bytes": 646461,
+      "sha256": "f10d036b312bf8b9c8e10c4daa0a4113f4b0e33a1fd07010dcd4026128d612ad"
+    },
+    {
+      "filename": "南方科技大学线性代数-2021.pdf",
+      "bytes": 543496,
+      "sha256": "1270d08b0f711c1cfdb7382f9fd24adb47701cc62025ff04788cc940ab76195c"
+    },
+    {
+      "filename": "南方科技大学线性代数-2022.pdf",
+      "bytes": 599635,
+      "sha256": "7e2ff0f5018cfa3368f05ab24eaf61ea4c1ce26faaa45545f9e9d96f846494a3"
+    },
+    {
+      "filename": "南方科技大学线性代数-2023-答案-缺一题答案.pdf",
+      "bytes": 7034774,
+      "sha256": "69e38aeafd7c0410c26d9518a8be1d6cbdcad9ee0dc07ca88851f6542fc6cb32"
+    },
+    {
+      "filename": "南方科技大学线性代数-2023.pdf",
+      "bytes": 219535,
+      "sha256": "b757d3ddf4d5ef6d4f0f26b24b1cdba191e007167d58d650220d510f77f65a49"
+    }
+  ]
+}

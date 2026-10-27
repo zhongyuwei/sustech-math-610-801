@@ -31,12 +31,13 @@
 
 ```
 ① 考纲层   考纲.md / 考点表.md        手写 · 权威 · 不归档
-② 原料层   papers/raw|clean   textbooks/   摄取产物 · 只读镜像
+② 原料层   papers/originals   原始 PDF · 保留，不可删后重建
+           papers/raw|clean   textbooks/   摄取产物 · 只读镜像
 ③ 真源层   bank/题库.csv  concepts/知识点库.csv   ★唯一真源
 ④ 产出层   gen/  study/  analysis/           可重新生成
 ```
 
-**铁律：③ 是唯一真源。** ②④ 均可删后重建，③ 不行。② 仅为语义检索服务，**不承载判定**。
+**铁律：③ 是题目与知识点状态的唯一真源。** ② 中的原始 PDF 必须保留；raw/clean 等派生文本和④可在原件及必要配置保留的前提下重建，③不行。原料层不承载复核判定。资料对应入口见 [papers/README.md](<papers/README.md>)。
 
 ### 目录
 
@@ -51,6 +52,7 @@
 ├── 考纲.md                610+801 考点树与 ID 契约（唯一权威）
 ├── 考点表.md              考点标签口径与难度分级 ❌
 ├── papers/
+│   ├── originals/         原始 PDF（只读保留，不可删后重建）
 │   ├── raw/               真题原始文本抽取（含乱码）
 │   └── clean/             修复后可读文本
 ├── textbooks/
