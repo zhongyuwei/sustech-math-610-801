@@ -1,8 +1,13 @@
 # 最新交接单 · 考研数学工程
 
 更新时间：2026-10-27（Asia/Shanghai）
-状态：本轮归档与索引已完成
-当前写入者：无
+状态：正在逐卷核对用户 OCR（B→C→D→F）
+当前写入者：20261027-codex-paper-audit
+接手客户端 / 模型 / 通道：Codex / GPT-6（精确变体未知）/ 当前 Codex 会话，CPA 未使用
+接手时间：2026-10-27T22:48:28+08:00
+本轮目标：依次核对高代2023、数分2022、高代2022、数分2020、高代2021、数分2019、高代2020、高代2019；每卷保存；全部完成后重算频率并评估诊断卷02。
+预计修改：bank/题库.csv、bank/verify_log.md、bank/核对-*.md、tools/核对*.py、analysis/、考纲频率列、CURRENT.md、gen/诊断卷-02-*（如需）及 ai/ 维护文档。
+授权边界：用户要求只读用户OCR、不看PDF、不逐卷询问；可自动继续。无新考生作答，不创建或编造掌握度。用户复核位与使用记录不改；跨模型独立复核未具备时如实保留未完成状态。
 最近会话：20261027-harness-ocr-intake
 客户端 / 模型 / 通道：DeepSeek Harness / gpt-6-luna / 当前 Harness 会话（CPA 别名未知）
 完成内容：10 份用户 OCR 文本按原字节归档至 papers/ocr-user-supplied/，校验清单与十项逐文件索引完成；raw/clean 和业务复核状态未改。验证通过，见本轮工作日志。
@@ -32,3 +37,5 @@ Git：提交 ebe0f9d 已推送 origin/main。
 ## 接手必读
 
 AGENTS.md、ai/WORKFLOW.md、ai/DECISIONS.md、最近工作日志、PROMPT.md、完整 GUIDE.md、考纲.md、CURRENT.md。资料归档任务另读 papers/README.md；独立数学复核遵守不提前读取答案的例外流程。
+
+本轮恢复位置：801-2023 已落盘；下一步 核对数分2022。统计尚未统一重算。
