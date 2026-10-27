@@ -77,7 +77,7 @@ def la2022():
     check("Q2 counterexample",(A*B)**2==s.zeros(3) and (B*A)**2!=s.zeros(3),str((B*A)**2))
     a=s.symbols("a")
     C=s.Matrix(5,5,lambda i,j:a+(i+j)%5+1)
-    check("Q4 determinant",s.factor(C.det())==625*(a+3))
+    check("Q4 determinant",s.simplify(C.det()-625*(a+3))==0)
     A=s.Matrix([[4,4,4],[-2,3,6],[1,3,6]])
     t=s.symbols("t")
     check("Q6 characteristic and geometric",s.factor(A.charpoly(t).as_expr())==(t-2)**2*(t-9) and (A-2*s.eye(3)).rank()==2)
