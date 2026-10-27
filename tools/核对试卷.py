@@ -35,9 +35,17 @@ def la2023():
         R=s.zeros(size)
         for j in range(size): R += 2*s.binomial(s.Rational(1,2),j)*(N/4)**j
         check("Q4 root block size="+str(size), R**2 == 4*s.eye(size)+N)
+    a,b,c,d=s.symbols("a b c d")
+    B=s.Matrix([[a,b],[c,d]])
+    gb=s.groebner(list(B*B-s.Matrix([[0,1],[0,0]])),a,b,c,d)
+    check("Q4 J2(0) has no complex square root",len(gb.polys)==1 and gb.polys[0].as_expr()==1)
     a=s.eye(3)
     b=s.Matrix([[1,0,1],[0,1,1],[1,1,1]])
     check("Q7 distinct admissible determinants", a.det()==1 and b.det()==-1)
+    a,b=s.symbols("a b",real=True)
+    U=s.Matrix([[a,-b],[b,a]])
+    check("Q8 real two-dimensional invertible subspace",s.expand(U.det()-a*a-b*b)==0)
+    check("Q8 arbitrary zero ambient counterexample",s.zeros(1).rank()==0 and s.zeros(1).det()==0)
     vec=[s.Matrix(v) for v in [(1,0),(-1,0),(0,1),(0,-1)]]
     check("Q9 literal counterexample", vec[0].dot(vec[1])<0 and len(vec)>2+1)
 

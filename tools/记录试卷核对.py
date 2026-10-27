@@ -33,7 +33,7 @@ for update in data["rows"]:
 assert all(set(row).issubset(fields) for row in rows), "CSV 存在多余列，拒绝写入"
 temporary=path.with_suffix(".csv.tmp")
 with temporary.open("w",newline="") as f:
-    writer=csv.DictWriter(f,fields)
+    writer=csv.DictWriter(f,fields,lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
 temporary.replace(path)
