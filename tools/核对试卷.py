@@ -41,6 +41,32 @@ def la2023():
     vec=[s.Matrix(v) for v in [(1,0),(-1,0),(0,1),(0,-1)]]
     check("Q9 literal counterexample", vec[0].dot(vec[1])<0 and len(vec)>2+1)
 
+@paper("610-2022")
+def ma2022():
+    x,y,z=s.symbols("x y z",real=True)
+    check("Q1 leading difference",s.limit((s.tan(x)-s.sin(x))/x**3,x,0)==s.Rational(1,2))
+    f=s.exp(x+y*y)+s.sin(x*x*y)
+    check("Q2 directional",s.diff(f,x).subs({x:0,y:0})/2+s.sqrt(3)*s.diff(f,y).subs({x:0,y:0})/2==s.Rational(1,2))
+    F=z*z*y-x*z**3-1
+    D=s.diff(F,z)
+    check("Q2 implicit derivatives",s.simplify(s.diff(F,x)+D*z**3/D)==0 and s.simplify(s.diff(F,y)-D*z**2/D)==0)
+    M=s.Matrix([[1,1,s.Rational(1,2)],[1,-s.Rational(1,2),-1]])
+    rhs=s.Matrix([-s.Rational(9,2),9])
+    p=M.T*(M*M.T).inv()*rhs
+    check("Q3 nearest point",M*p==rhs and p.dot(p)==45,str(p.T)+" distance="+str(s.sqrt(p.dot(p))))
+    h=s.symbols("h",positive=True)
+    check("Q8 correct factor", ((h*h+h*h)/(h*h))==2 and ((h*h+h*h)/((2*h)**2))!=2)
+    r,t=s.symbols("r t",positive=True)
+    check("Q6 minimum",s.integrate(4*s.pi*(3*r**4-3*r*r),(r,0,1))==-8*s.pi/5)
+    check("Q9 sum",s.integrate((1-t)/(2*(1+t*t)),(t,0,1))==s.pi/8-s.log(2)/4)
+    left=s.limit((s.Abs(x-s.Rational(1,2)))/(x-s.Rational(1,2)),x,s.Rational(1,2),dir="-")
+    right=s.limit((s.Abs(x-s.Rational(1,2)))/(x-s.Rational(1,2)),x,s.Rational(1,2),dir="+")
+    check("Q4 continuous example not differentiable",left==-1 and right==1)
+    mp.mp.dps=40
+    for val in [mp.mpf('0.1'),mp.mpf('0.01'),mp.mpf('0.001')]:
+        ans=mp.expm1((mp.tan(val)-mp.sin(val))*mp.log(val))/(val**3*mp.log(val))
+        check("Q1 numerical "+str(val),abs(ans-mp.mpf('0.5'))<mp.mpf('0.01'),str(ans))
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", choices=list(CASES)+["all"])
