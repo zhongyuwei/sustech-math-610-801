@@ -66,7 +66,8 @@
 ├── papers/          考研真题（入口：papers/README.md）
 │   ├── originals/   原始 PDF（不可作为派生产物删除）
 │   ├── raw/         从 PDF 直接抽出的原始文本（**有乱码**）
-│   ├── clean/       修好编码后的可读文本
+│   ├── clean/       工程修复文本
+│   └── ocr-user-supplied/ 用户提供的独立 OCR 文本（未验证）
 │   └── renders/     页面渲染图（★ 文本层损坏时的原件依据，勿删）
 │
 ├── textbooks/       教材相关

@@ -1,0 +1,68 @@
+{
+  "created": "2026-10-27",
+  "source": "用户提供的 Downloads OCR Markdown；路径未纳入提交清单",
+  "destination": "papers/ocr-user-supplied/",
+  "method": "UTF-8 markdown 原字节复制；未做任何内容转换",
+  "files": [
+    {
+      "filename": "南方科技大学线性代数-2023.md",
+      "bytes": 2124,
+      "lines": 111,
+      "sha256": "b8828b6b2465e1b9f6183d0b4e408d031e4bca51c249ceb10920a2e35d626d36"
+    },
+    {
+      "filename": "南方科技大学数学分析-2020.md",
+      "bytes": 2271,
+      "lines": 129,
+      "sha256": "71d14bd3583515171c724ef224f93fddd6a3395ace4be1429f401f8695537a28"
+    },
+    {
+      "filename": "南方科技大学线性代数-2021.md",
+      "bytes": 1994,
+      "lines": 81,
+      "sha256": "55649cd0acfb6dd0b95743c5b7027347d2745bff11e3a08e731365a71356e5fa"
+    },
+    {
+      "filename": "南方科技大学线性代数-2019.md",
+      "bytes": 2496,
+      "lines": 130,
+      "sha256": "07ef8ac5618265a5c31c9c381b0c9e9afc86a347732c052699d9f8703b1d8a26"
+    },
+    {
+      "filename": "南方科技大学线性代数-2022.md",
+      "bytes": 2709,
+      "lines": 119,
+      "sha256": "10fb8031f6a589dc1ded30bd44f6df8d16a87144ae54ed12672b51c2602db609"
+    },
+    {
+      "filename": "南方科技大学线性代数-2021-答案.md",
+      "bytes": 9929,
+      "lines": 340,
+      "sha256": "3207b13f0cd4656427a4432d2d9c6c254779a77ecfb0b06253fd9f4aa853c968"
+    },
+    {
+      "filename": "南方科技大学数学分析-2019-缺两道题.md",
+      "bytes": 1382,
+      "lines": 79,
+      "sha256": "cc19eee4bd3c6aa30762831732680c8bf8fe351bd124f107bed5a687b64a6dc7"
+    },
+    {
+      "filename": "南方科技大学线性代数-2023-答案-缺一题答案.md",
+      "bytes": 6901,
+      "lines": 331,
+      "sha256": "ec241a3572074cce9723723f62ced380f649ddfda344e867485419990b43adfc"
+    },
+    {
+      "filename": "南方科技大学线性代数-2020.md",
+      "bytes": 2126,
+      "lines": 105,
+      "sha256": "94b0f9195f89bcde2162bc87f554d236463ce34045cb6b674605f7d80eb2febb"
+    },
+    {
+      "filename": "南方科技大学数学分析-2022.md",
+      "bytes": 2115,
+      "lines": 117,
+      "sha256": "0d03a0d2359f9fc9c9bcd5f679a7e6a92caf769adb58b5d1939acdec409ca985"
+    }
+  ]
+}

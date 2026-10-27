@@ -32,7 +32,8 @@
 ```
 ① 考纲层   考纲.md / 考点表.md        手写 · 权威 · 不归档
 ② 原料层   papers/originals   原始 PDF · 保留，不可删后重建
-           papers/raw|clean   textbooks/   摄取产物 · 只读镜像
+           papers/raw|clean   工程抽取/修复文本 · 只读镜像
+           papers/ocr-user-supplied/ 用户提供的 OCR 版本 · 独立来源，待校验
 ③ 真源层   bank/题库.csv  concepts/知识点库.csv   ★唯一真源
 ④ 产出层   gen/  study/  analysis/           可重新生成
 ```
@@ -54,7 +55,8 @@
 ├── papers/
 │   ├── originals/         原始 PDF（只读保留，不可删后重建）
 │   ├── raw/               真题原始文本抽取（含乱码）
-│   └── clean/             修复后可读文本
+│   ├── clean/              修复后可读文本
+│   └── ocr-user-supplied/  用户提供的独立 OCR 文本（未验证）
 ├── textbooks/
 │   └── 数分-章节骨架.md    常庚哲两册 143 条书签
 ├── bank/
