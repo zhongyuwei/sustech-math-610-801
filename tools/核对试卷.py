@@ -136,6 +136,23 @@ def ma2019():
         actual=(b*b*mp.sin(1/b)-a*a*mp.sin(1/a))/(b-a)
         check("Q7 numerical counterexample n="+str(k),abs(actual+1)<mp.mpf('0.004'),str(actual))
 
+@paper("801-2020")
+def la2020():
+    a,b,c,d,u,v,w=s.symbols("a b c d u v w")
+    K=s.Matrix([[2*a,c,b,0],[b,a+d,0,b],[c,0,a+d,c],[0,c,b,2*d]])
+    check("Q3 determinant",s.factor(K.det()-4*(a*d-b*c)*(a+d)**2)==0)
+    C=s.Matrix([[a,b],[c,-a]]);D=s.Matrix([[u,v],[w,-u]])
+    check("Q3 trace-zero branch",s.simplify(C*D+D*C-(2*a*u+c*v+b*w)*s.eye(2))==s.zeros(2))
+    A=s.Matrix([[0,1,1,-1],[1,0,-1,1],[1,-1,0,1],[-1,1,1,0]])
+    Q=s.Matrix([[1,1,1,1],[-1,1,1,-1],[-1,1,-1,1],[1,1,-1,-1]])/2
+    check("Q4 orthogonal diagonalization",Q.T*Q==s.eye(4) and Q.T*A*Q==s.diag(-3,1,1,1))
+    u=s.Matrix(s.symbols("u1 u2"));v=s.Matrix(s.symbols("v1 v2"))
+    den=1+(v.T*u)[0]
+    check("Q5 rank-one inverse",s.simplify((s.eye(2)+u*v.T)*(s.eye(2)-u*v.T/den)-s.eye(2))==s.zeros(2))
+    for n in range(1,8):
+        A=s.Matrix(n,n,lambda i,j:2 if i==j else (-1 if abs(i-j)==1 else 0))
+        check("Q6 det n="+str(n),A.det()==n+1)
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", choices=list(CASES)+["all"])

@@ -38,4 +38,4 @@ Git：提交 ebe0f9d 已推送 origin/main。
 
 AGENTS.md、ai/WORKFLOW.md、ai/DECISIONS.md、最近工作日志、PROMPT.md、完整 GUIDE.md、考纲.md、CURRENT.md。资料归档任务另读 papers/README.md；独立数学复核遵守不提前读取答案的例外流程。
 
-本轮恢复位置：610-2019 已落盘；下一步 核对高代2020。统计尚未统一重算。
+本轮恢复位置：801-2020 已落盘；下一步 核对高代2019。统计尚未统一重算。
