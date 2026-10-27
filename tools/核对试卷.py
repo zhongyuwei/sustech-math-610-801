@@ -67,6 +67,26 @@ def ma2022():
         ans=mp.expm1((mp.tan(val)-mp.sin(val))*mp.log(val))/(val**3*mp.log(val))
         check("Q1 numerical "+str(val),abs(ans-mp.mpf('0.5'))<mp.mpf('0.01'),str(ans))
 
+@paper("801-2022")
+def la2022():
+    A=s.Matrix([[1,2,3,1,4,1],[1,0,1,0,1,0],[2,1,3,1,1,2],[1,1,2,0,2,-1]])
+    u,v=s.symbols("u v")
+    sol=s.Matrix([1-u,1-u+v,u,-2-3*v,0,v])
+    check("Q1 solution and rank",A*sol==s.Matrix([1,1,1,2]) and A.rank()==4)
+    A=s.diag(1,1,0);B=s.Matrix([[0,0,0],[1,0,0],[0,1,0]])
+    check("Q2 counterexample",(A*B)**2==s.zeros(3) and (B*A)**2!=s.zeros(3),str((B*A)**2))
+    a=s.symbols("a")
+    C=s.Matrix(5,5,lambda i,j:a+(i+j)%5+1)
+    check("Q4 determinant",s.factor(C.det())==625*(a+3))
+    A=s.Matrix([[4,4,4],[-2,3,6],[1,3,6]])
+    t=s.symbols("t")
+    check("Q6 characteristic and geometric",s.factor(A.charpoly(t).as_expr())==(t-2)**2*(t-9) and (A-2*s.eye(3)).rank()==2)
+    P=s.Matrix([[2,1,24],[-2,0,11],[1,0,19]])
+    J=s.Matrix([[2,1,0],[0,2,0],[0,0,9]])
+    check("Q6 basis columns",P.det()==49 and A*P==P*J)
+    G=s.Matrix([[2,-1,0],[-1,2,-1],[0,-1,2]])
+    check("Q9 Gram inverse example",all(x>=0 for x in G.inv()),str(G.inv()))
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", choices=list(CASES)+["all"])
