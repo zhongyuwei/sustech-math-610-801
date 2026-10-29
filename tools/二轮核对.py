@@ -105,6 +105,21 @@ def la2022():
     kernel=s.Matrix.vstack(-h,s.Matrix([1]))
     check("Q8 kernel branch residual",s.simplify(M*kernel-s.Matrix([0,0,beta-(alpha.T*h)[0]]))==s.zeros(3,1))
 
+@paper("610-2020")
+def ma2020():
+    x=s.symbols("x",real=True)
+    n=s.symbols("n",integer=True,positive=True)
+    check("Q7 cosine coefficient of sum function",s.simplify(s.integrate(x*x*s.cos(n*x)/4,(x,-s.pi,s.pi))/s.pi-(-1)**n/n**2)==0)
+    check("Q7 constant coefficient",s.integrate(x*x/4,(x,-s.pi,s.pi))/s.pi==s.pi*s.pi/6)
+    k=s.symbols("k",positive=True)
+    lower=s.pi/(3*s.sqrt(2*s.pi*k+s.pi/3))
+    check("Q6 absolute-integral lower-bound order",s.simplify(s.limit(s.sqrt(k)*lower,k,s.oo)-s.sqrt(s.pi)/(3*s.sqrt(2)))==0)
+    g=s.exp(-x*x)
+    check("Q10 signed Dirichlet counterexample absolute values",s.simplify(s.Abs(g)-g)==0 and s.simplify(s.Abs(-g)-g)==0)
+    check("Q10 absolute integrals are finite",s.integrate(g,(x,-s.oo,s.oo))==s.sqrt(s.pi) and s.integrate(s.Abs(x)*g,(x,-s.oo,s.oo))==1)
+    gap=2*s.integrate(g,(x,0,1))
+    check("Q10 positive Darboux gap on [0,1]",s.simplify(gap-s.sqrt(s.pi)*s.erf(1))==0 and gap.evalf()>0)
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper",choices=list(CASES)+["all"])
