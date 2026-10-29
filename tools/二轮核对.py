@@ -120,6 +120,26 @@ def ma2020():
     gap=2*s.integrate(g,(x,0,1))
     check("Q10 positive Darboux gap on [0,1]",s.simplify(gap-s.sqrt(s.pi)*s.erf(1))==0 and gap.evalf()>0)
 
+@paper("801-2021")
+def la2021():
+    u=s.Matrix(s.symbols("u1:4"));v=s.Matrix(s.symbols("v1:4"))
+    A=u*v.T;k=(v.T*u)[0]
+    check("Q1 rank-one trace identity",s.simplify(s.trace(A)-k)==0 and s.simplify(A*A-k*A)==s.zeros(3))
+    check("Q1 inverse residual under k=0",s.simplify((s.eye(3)-A)*(s.eye(3)+A)-s.eye(3)+k*A)==s.zeros(3))
+    entries=s.symbols("a0:9",real=True);B=s.Matrix(3,3,entries)
+    norm=sum((B[i,j]-B[j,i])**2 for i in range(3) for j in range(3))
+    check("Q2 Frobenius identity",s.expand(norm-2*(s.trace(B*B.T)-s.trace(B*B)))==0)
+    a,b,c=s.symbols("a b c")
+    S=s.Matrix([[1,a,b],[0,1,c],[0,0,1]])
+    for m in (1,2,3):
+        H=S.inv()[m:,:];basis=S[:,:m]
+        check("Q3 construction with m="+str(m),s.simplify(H*basis)==s.zeros(3-m,m) and H.rank()==3-m and basis.rank()==m)
+    for n in range(1,5):
+        aa=s.symbols("a0:"+str(n));bb=s.symbols("b0:"+str(n))
+        M=s.diag(*aa)+s.Matrix(bb)*s.ones(1,n)
+        expected=s.prod(aa)+sum(bb[i]*s.prod(aa[j] for j in range(n) if j!=i) for i in range(n))
+        check("Q4 division-free polynomial determinant n="+str(n),s.expand(M.det()-expected)==0)
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper",choices=list(CASES)+["all"])
