@@ -140,6 +140,29 @@ def la2021():
         expected=s.prod(aa)+sum(bb[i]*s.prod(aa[j] for j in range(n) if j!=i) for i in range(n))
         check("Q4 division-free polynomial determinant n="+str(n),s.expand(M.det()-expected)==0)
 
+@paper("610-2019")
+def ma2019():
+    x=s.symbols("x",real=True)
+    xp=s.symbols("xp",positive=True)
+    delta=s.atan(xp)-xp/(1+xp*xp)
+    check("Q4 monotone amplitude justification",s.simplify(s.diff(delta,xp)-2*xp*xp/(1+xp*xp)**2)==0 and s.limit(delta,xp,0,dir="+")==0)
+    n=s.symbols("n",integer=True,positive=True)
+    S=s.pi*s.pi/6-s.pi*x/2+x*x/4
+    check("Q5 cosine coefficients of explicit sum",s.simplify(s.integrate(S*s.cos(n*x),(x,0,2*s.pi))/s.pi-1/n**2)==0)
+    check("Q5 sine and constant coefficients",s.integrate(S*s.sin(n*x),(x,0,2*s.pi))==0 and s.integrate(S,(x,0,2*s.pi))==0)
+    check("Q5 failure of differentiability at zero",s.diff(S,x).subs(x,0)==-s.pi/2 and s.diff(S,x).subs(x,2*s.pi)==s.pi/2)
+    a=1/(2*s.pi*n);b=1/(2*s.pi*n+1/n)
+    actual=(b*b*s.sin(1/b)-a*a*s.sin(1/a))/(b-a)
+    expected=-n*s.sin(1/n)*(2*s.pi*n)/(2*s.pi*n+1/n)
+    check("Q7 exact counterexample quotient",s.simplify(actual-expected)==0)
+    check("Q7 positive distinct vanishing nodes",a.is_positive and b.is_positive and s.simplify(a-b).is_positive and s.limit(a,n,s.oo)==s.limit(b,n,s.oo)==0)
+    check("Q7 actual quotient limit",s.limit(actual,n,s.oo)==-1)
+    c,a0=s.symbols("c a0",real=True)
+    l=s.symbols("l",positive=True)
+    point=c/(1-l)+l**n*(a0-c/(1-l))
+    previous=point.subs(n,n-1)
+    check("Q8 model recurrence respects contraction formula",s.simplify(point-c-l*previous)==0)
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper",choices=list(CASES)+["all"])
