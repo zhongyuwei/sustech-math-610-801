@@ -32,7 +32,8 @@ def la2023():
     rotation=s.Matrix([[-1,-1],[1,-1]])
     P=s.Matrix([[1,1],[0,1]])
     check("Q2 supplied real block is equivalent",companion*P==P*rotation and P.det()!=0)
-    h,z=s.symbols("h z",nonzero=True)
+    h=s.symbols("h",nonzero=True)
+    z=s.symbols("z")
     for size in range(1,8):
         root=sum(h*s.binomial(s.Rational(1,2),j)*(z/h**2)**j for j in range(size))
         residue=s.rem(s.expand(root**2-(h*h+z)),z**size,z)
@@ -62,7 +63,8 @@ def ma2022():
     check("Q5 direct oriented line integral",s.simplify(direct-s.sqrt(3)*s.pi)==0)
     div=s.diff(x**3-x,x)+s.diff(y**3-y,y)+s.diff(z**3-z,z)
     check("Q6 divergence",s.expand(div-3*(x*x+y*y+z*z-1))==0)
-    m,h=s.symbols("m h",real=True,nonzero=True)
+    m=s.symbols("m",real=True)
+    h=s.symbols("h",positive=True)
     fa,fm,fb=s.symbols("fa fm fb")
     q=fm+(fb-fa)*(t-m)/(2*h)+(fa+fb-2*fm)*(t-m)**2/(2*h*h)
     check("Q8 three-node interpolation",s.simplify(q.subs(t,m-h)-fa)==s.simplify(q.subs(t,m)-fm)==s.simplify(q.subs(t,m+h)-fb)==0)
@@ -79,6 +81,9 @@ def la2022():
     for i in range(q-1):Nq[i,i+1]=1
     K=s.kronecker_product(s.eye(q),Np)-s.kronecker_product(Nq.T,s.eye(p))
     check("Q3 commutator nilpotency bound",K**(p+q-1)==s.zeros(p*q) and K**(p+q-2)!=s.zeros(p*q))
+    N=s.Matrix([[0,1],[0,0]])
+    adN=s.kronecker_product(s.eye(2),N)-s.kronecker_product(N.T,s.eye(2))
+    check("Q3 exponent need not be original dimension",adN**2!=s.zeros(4) and adN**3==s.zeros(4))
     d=s.symbols("d",nonzero=True)
     inverse=s.zeros(p*q)
     for j in range(p+q-1):inverse+=(-1)**j*K**j/d**(j+1)
@@ -119,6 +124,11 @@ def ma2020():
     check("Q10 absolute integrals are finite",s.integrate(g,(x,-s.oo,s.oo))==s.sqrt(s.pi) and s.integrate(s.Abs(x)*g,(x,-s.oo,s.oo))==1)
     gap=2*s.integrate(g,(x,0,1))
     check("Q10 positive Darboux gap on [0,1]",s.simplify(gap-s.sqrt(s.pi)*s.erf(1))==0 and gap.evalf()>0)
+    u=s.symbols("u",positive=True)
+    smooth=s.exp(-u*x)*s.sin(x)/x
+    check("diagnostic01 regular integrand at zero",s.limit(smooth,x,0)==1)
+    check("diagnostic01 parameter derivative",s.simplify(s.diff(smooth,u)+s.exp(-u*x)*s.sin(x))==0)
+    check("diagnostic01 integrable derivative majorant",s.integrate(s.exp(-u*x),(x,0,s.oo))==1/u)
 
 @paper("801-2021")
 def la2021():

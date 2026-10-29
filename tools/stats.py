@@ -4,6 +4,12 @@ import csv
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+from datetime import date
+import argparse
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--date",type=date.fromisoformat,default=date.today(),help="报告日期，默认本地今日，可用ISO日期固定重现")
+args=parser.parse_args()
 
 root=Path(__file__).resolve().parent.parent
 outline=root/"考纲.md"
@@ -29,7 +35,7 @@ def blocks(row): return {tag[:5] for tag in tags(row)}
 valid=[r for r in rows if r["有效题频"]=="是"]
 excluded=[r for r in rows if r["有效题频"]=="否"]
 years={sub:sorted({r["年份"] for r in rows if r["科目"]==sub}) for sub in ("数分","高代")}
-lines=["# 考点频率表","","更新：2026-10-28。唯一数据源：`bank/题库.csv`；重算命令：`python3 tools/stats.py`。","",
+lines=["# 考点频率表","",f"更新：{args.date.isoformat()}。唯一数据源：`bank/题库.csv`；重算命令：`python3 tools/stats.py`（可加 `--date YYYY-MM-DD` 固定报告日期）。","",
 "## 统计口径","",
 "- 统计单位为题库条目：原有同一大题的子问拆分保持不变（如2022数分第2题拆两条）；不是原卷大题数。多标签条目在每个相关子考点计一次，在同一大块只计一次。",
 "- 有效题频须同时满足 `有效题频=是`、`可信度=完整题面`。缺题、关键条件不明或题面版本未定者不进入有效题频，但有依据的标签仍单列登记。",
@@ -37,6 +43,7 @@ lines=["# 考点频率表","","更新：2026-10-28。唯一数据源：`bank/题
 "- 标签依据各题任务及核对记录的关键工具；这是关联条目频次。占比以本科有效条目数为分母，一题可属多个大块，合计可超过100%，不等于分值占比或未来考试概率。",
 "- 不使用未重新核实的分值作权重。用户复核位与使用记录未改；本会话推导、计算闸通过均不等于用户已复核或跨模型双路一致。",
 "- 样本仅数分3年、高代5年，且回忆版有缺漏。零次只是当前样本未观察到，不能排除考点；不作押题判断。","",
+"- 二轮审校补记：2020数分第10题的积分体系/局部可积约定待确认，暂仅登记MA-06-b；有效频次为0不表示没有这道回忆题。2022数分第10题未要求展开函数，已撤MA-04-f，保留幂级数概念关联并补标数列极限。","",
 "## 样本清单","","| 科目 | 年份 | 登记条目 | 有效条目 | 排除条目 | 核对记录 |","|---|---|---:|---:|---:|---|"]
 for sub,code in (("数分","610"),("高代","801")):
     for year in years[sub]:
