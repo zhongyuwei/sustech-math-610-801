@@ -163,6 +163,29 @@ def ma2019():
     previous=point.subs(n,n-1)
     check("Q8 model recurrence respects contraction formula",s.simplify(point-c-l*previous)==0)
 
+@paper("801-2020")
+def la2020():
+    def coefficient(C):
+        a,b,c,d=C[0,0],C[0,1],C[1,0],C[1,1]
+        return s.Matrix([[2*a,c,b,0],[b,a+d,0,b],[c,0,a+d,c],[0,c,b,2*d]])
+    examples=[(s.zeros(2),4),(s.Matrix([[0,1],[0,0]]),2),(s.diag(1,-1),2),(s.diag(0,1),1),(s.diag(1,2),0)]
+    for C,nullity in examples:
+        check("Q3 solution-space dimension "+str(nullity)+" for "+str(list(C)),4-coefficient(C).rank()==nullity)
+    a,b=s.symbols("a b")
+    u=s.Matrix([1,a]);v=s.Matrix([-1-a*b,b]);M=s.eye(2)+u*v.T
+    check("Q5 singular update branch",(v.T*u)[0]==-1 and s.simplify(M*u)==s.zeros(2,1) and M.det()==0 and s.trace(M)==1)
+    for n in range(1,7):
+        D=s.zeros(n+1,n);D[0,0]=1;D[n,n-1]=1
+        for i in range(1,n):D[i,i-1]=-1;D[i,i]=1
+        A=s.Matrix(n,n,lambda i,j:2 if i==j else (-1 if abs(i-j)==1 else 0))
+        check("Q6 explicit Gram factor n="+str(n),D.T*D==A and D.rank()==n)
+    a,b,c,lam,mu=s.symbols("a b c lam mu")
+    P=s.Matrix([[1,a,b],[0,1,c],[0,0,1]])
+    J=s.Matrix([[lam,1,0],[0,lam,0],[0,0,mu]])
+    R=s.Matrix([[0,1,0],[1,0,0],[0,0,1]])
+    A=P*J*P.inv();S=P.inv().T*R*P.inv()
+    check("Q9 explicit transpose-similarity certificate",s.simplify(S*A-A.T*S)==s.zeros(3) and s.simplify(S.det())==-1)
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper",choices=list(CASES)+["all"])
