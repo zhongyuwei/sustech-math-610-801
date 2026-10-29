@@ -186,6 +186,30 @@ def la2020():
     A=P*J*P.inv();S=P.inv().T*R*P.inv()
     check("Q9 explicit transpose-similarity certificate",s.simplify(S*A-A.T*S)==s.zeros(3) and s.simplify(S.det())==-1)
 
+@paper("801-2019")
+def la2019():
+    x=s.Matrix(s.symbols("x1:6"));y=s.Matrix(s.symbols("y1:6"))
+    A=s.eye(5)+x*y.T;d=1+(y.T*x)[0]
+    check("Q4 full five-dimensional symbolic determinant",s.expand(A.det(method="domain-ge")-d)==0)
+    check("Q4 symbolic inverse residual",s.simplify(A*(s.eye(5)-x*y.T/d)-s.eye(5))==s.zeros(5))
+    a,b,c,u,v,z1,z2=s.symbols("a b c u v z1 z2",real=True)
+    H=s.Matrix([[a,b],[b,c]]);y=s.Matrix([u,v]);z=s.Matrix([z1,z2])
+    dy=(y.T*H*y)[0];yz=(y.T*z)[0]
+    C=s.eye(2)-y*y.T*H/dy
+    updated=H-H*y*y.T*H/dy+z*z.T/yz
+    check("Q6 projection-plus-positive-term identity",s.simplify(updated-C.T*H*C-z*z.T/yz)==s.zeros(2))
+    B=s.Matrix(2,2,s.symbols("b0:4"));R=s.Matrix(2,2,s.symbols("r0:4"))
+    expected=-B.T*H.inv()*B+(R+H.inv()*B).T*H*(R+H.inv()*B)
+    check("Q8 matrix completion of square",s.simplify(R.T*B+R.T*H*R+B.T*R-expected)==s.zeros(2))
+    transform=s.Matrix([[0,1],[0,0]]);basis=s.Matrix([0,1]);image=transform*basis
+    check("Q9 restriction need not preserve U",s.Matrix.hstack(basis,image).rank()==2 and image.rank()==basis.rank()==1)
+    a=s.symbols("a",real=True)
+    A=s.Matrix([[1,a],[0,1]]);U=(A.T*A+s.eye(2))/s.sqrt(a*a+4)
+    T=A*U.inv()
+    check("Q10 polar decomposition parameter family",s.simplify(U*U-A.T*A)==s.zeros(2) and s.simplify(T.T*T-s.eye(2))==s.zeros(2) and s.simplify(T*U-A)==s.zeros(2))
+    A=s.diag(-1,2);U=s.diag(1,2);T=s.diag(-1,1)
+    check("Q10 negative determinant is allowed",T*U==A and T.T*T==s.eye(2) and T.det()==-1)
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper",choices=list(CASES)+["all"])
