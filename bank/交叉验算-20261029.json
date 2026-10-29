@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-29",
+  "engine": "Wolfram Language evaluator",
+  "purpose": "交叉验算；不是不同模型系列的独立盲解",
+  "characteristic_polynomial_convention": "det(t I - A)",
+  "source": "tools/二轮交叉验算.wl",
+  "values": {
+    "2021PaperPolynomial": "(1 + t)*(-2 + 3*t + t^2)",
+    "2021AnswerPolynomial": "(1 + t)*(2 + 9*t + t^2)",
+    "2021OldBankPolynomial": "(1 + t)^3",
+    "2023BadNullVectorResidual": "{-1, -2, -4}",
+    "2022CirculantDet": "625*(3 + q)",
+    "2020AnalysisVolume": "(5*Pi)/3",
+    "2022AnalysisSeriesSum": "(Pi - Log[4])/8"
+  }
+}
