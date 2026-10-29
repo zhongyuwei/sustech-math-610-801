@@ -71,6 +71,40 @@ def ma2022():
     k=s.symbols("k",integer=True,positive=True)
     check("Q10 no constant term",s.Sum(s.Function("c")(k)*s.Integer(0)**k,(k,1,s.oo)).doit()==0)
 
+@paper("801-2022")
+def la2022():
+    p,q=2,3
+    Np=s.zeros(p);Nq=s.zeros(q)
+    for i in range(p-1):Np[i,i+1]=1
+    for i in range(q-1):Nq[i,i+1]=1
+    K=s.kronecker_product(s.eye(q),Np)-s.kronecker_product(Nq.T,s.eye(p))
+    check("Q3 commutator nilpotency bound",K**(p+q-1)==s.zeros(p*q) and K**(p+q-2)!=s.zeros(p*q))
+    d=s.symbols("d",nonzero=True)
+    inverse=s.zeros(p*q)
+    for j in range(p+q-1):inverse+=(-1)**j*K**j/d**(j+1)
+    check("Q3 unequal-root block invertible",s.simplify((d*s.eye(p*q)+K)*inverse-s.eye(p*q))==s.zeros(p*q))
+    A=s.diag(s.Matrix([[0,1],[0,0]]),s.Matrix([[1]]))
+    ad=s.kronecker_product(s.eye(3),A)-s.kronecker_product(A.T,s.eye(3))
+    check("Q3 generalized zero space dimension",9-(ad**5).rank()==5)
+    units=[]
+    for i in range(3):
+        for j in range(3):
+            E=s.zeros(3);E[i,j]=1;units.append(E)
+    comm=[(E*F-F*E).reshape(9,1) for E in units for F in units]
+    C=s.Matrix.hstack(*comm)
+    check("Q5 commutators span traceless subspace at n=3",C.rank()==8 and all(s.trace(E*F-F*E)==0 for E in units for F in units))
+    a,b,c,u,v,w=s.symbols("a b c u v w",real=True)
+    A=s.Matrix([[a,b],[b,c]]);S=s.Matrix([[u,v],[v,w]])
+    check("Q7 real symmetric similar representative",s.simplify(S*(A*S*S)-(S*A*S)*S)==s.zeros(2) and s.simplify(S*A*S-(S*A*S).T)==s.zeros(2))
+    f,g,beta=s.symbols("f g beta",real=True)
+    alpha=s.Matrix([f,g]);Ai=A.inv();h=Ai*alpha
+    M=A.row_join(alpha).col_join(alpha.T.row_join(s.Matrix([[beta]])))
+    P=s.eye(3);P[:2,2]=-h
+    target=s.diag(A,s.Matrix([[beta-(alpha.T*h)[0]]]))
+    check("Q8 symbolic Schur congruence",s.simplify(P.T*M*P-target)==s.zeros(3) and P.det()==1)
+    kernel=s.Matrix.vstack(-h,s.Matrix([1]))
+    check("Q8 kernel branch residual",s.simplify(M*kernel-s.Matrix([0,0,beta-(alpha.T*h)[0]]))==s.zeros(3,1))
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper",choices=list(CASES)+["all"])
