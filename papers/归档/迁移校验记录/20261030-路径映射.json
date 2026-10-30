@@ -1,0 +1,480 @@
+{
+  "date": "2026-10-30",
+  "description": "迁移前工作区字节哈希；原PDF、OCR、旧文本和截图以该值验证。旧校验记录另行保留。2021答案OCR迁移前已有用户未提交空行，工作区哈希按该状态记录；提交保留历史字节，空行仍为未提交修改。",
+  "files": [
+    {
+      "old": "papers/originals/南方科技大学数学分析-2019-缺两道题.pdf",
+      "new": "papers/610/2019/试题原件-缺两道题.pdf",
+      "kind": "PDF",
+      "sha256_before": "816c99e53b98d0ddc2a3b7def10cf22300bc07f6f549b178bfe5913fcb970c8b"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学数学分析-2019-缺两道题.md",
+      "new": "papers/610/2019/试题-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "cc19eee4bd3c6aa30762831732680c8bf8fe351bd124f107bed5a687b64a6dc7"
+    },
+    {
+      "old": "papers/reviewed/南方科技大学数学分析-2019-复核版.md",
+      "new": "papers/610/2019/试题及答案-复核版.md",
+      "kind": "复核稿",
+      "sha256_before": "c2cdd452daf6db8252c37b4d38d79572bcb4788167b15f57c309a85decf85c3c"
+    },
+    {
+      "old": "bank/核对-610-2019.md",
+      "new": "papers/610/2019/核对记录.md",
+      "kind": "核对报告",
+      "sha256_before": "79b30530e3a302755fe90b96d1fbb21be766666334ac75706b8043a330eeb8d3"
+    },
+    {
+      "old": "papers/阅读版/数学分析-2019-题目.md",
+      "new": "papers/610/2019/题目-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "977edf3ab804e4f982a607f532c435871babce198a28a3ab4fb5f7dedea43096"
+    },
+    {
+      "old": "papers/阅读版/数学分析-2019-答案.md",
+      "new": "papers/610/2019/答案-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "3a26854cf4822b9cfd408131f4e08cc80001dbbe40435f9fd9045c445679d278"
+    },
+    {
+      "old": "papers/originals/南方科技大学数学分析-2020.pdf",
+      "new": "papers/610/2020/试题原件.pdf",
+      "kind": "PDF",
+      "sha256_before": "cef7e76a3942f2e812ef862c8ca17e4186e28b57fe8bab465c4738f1ef4bd53b"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学数学分析-2020.md",
+      "new": "papers/610/2020/试题-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "71d14bd3583515171c724ef224f93fddd6a3395ace4be1429f401f8695537a28"
+    },
+    {
+      "old": "papers/reviewed/南方科技大学数学分析-2020-复核版.md",
+      "new": "papers/610/2020/试题及答案-复核版.md",
+      "kind": "复核稿",
+      "sha256_before": "331ed75f1858c8263dbd632284ae7f32d95701649cb6ba9cb33ec97f46f9395b"
+    },
+    {
+      "old": "bank/核对-610-2020.md",
+      "new": "papers/610/2020/核对记录.md",
+      "kind": "核对报告",
+      "sha256_before": "de3b5c0b6abf7dd0e1d1a8c0cd1a76ac40571a2f093d4a091416fdfc3e6e348d"
+    },
+    {
+      "old": "papers/阅读版/数学分析-2020-题目.md",
+      "new": "papers/610/2020/题目-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "a34a25b706657fb20b0d69ad194d71e8c6995eb98a6edc9742f895dcabacdee9"
+    },
+    {
+      "old": "papers/阅读版/数学分析-2020-答案.md",
+      "new": "papers/610/2020/答案-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "a2a15c18d95b0f9da15e70003e660b459f17baa52d06864574c1617283f81fa4"
+    },
+    {
+      "old": "papers/originals/南方科技大学数学分析-2022.pdf",
+      "new": "papers/610/2022/试题原件.pdf",
+      "kind": "PDF",
+      "sha256_before": "b322d4b45354a4aa1151eecee3a13a3546a3c4436dff81e8ab1c954b5fa0db67"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学数学分析-2022.md",
+      "new": "papers/610/2022/试题-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "0d03a0d2359f9fc9c9bcd5f679a7e6a92caf769adb58b5d1939acdec409ca985"
+    },
+    {
+      "old": "papers/reviewed/南方科技大学数学分析-2022-复核版.md",
+      "new": "papers/610/2022/试题及答案-复核版.md",
+      "kind": "复核稿",
+      "sha256_before": "e926a8fac24a03c87f40201b5da54131fef1b642f8dbf5e53582788fe57b59eb"
+    },
+    {
+      "old": "bank/核对-610-2022.md",
+      "new": "papers/610/2022/核对记录.md",
+      "kind": "核对报告",
+      "sha256_before": "1917abc68c16c4f32ed79678b56dc18a6e395291bc9eed928295cea182bd5cff"
+    },
+    {
+      "old": "papers/阅读版/数学分析-2022-题目.md",
+      "new": "papers/610/2022/题目-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "c7cdd252215509b356f6c186b1306b43133f66621197432e9c58a2388d5c427c"
+    },
+    {
+      "old": "papers/阅读版/数学分析-2022-答案.md",
+      "new": "papers/610/2022/答案-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "a89282b2fe78450118c20ab1490b32ee18cdf559db830b39040955a6176c5a86"
+    },
+    {
+      "old": "papers/originals/南方科技大学线性代数-2019.pdf",
+      "new": "papers/801/2019/试题原件.pdf",
+      "kind": "PDF",
+      "sha256_before": "00c3be5630fcbd0a0002842667bfec8ba9d8b2827468a8dc34e9f088321e1b65"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学线性代数-2019.md",
+      "new": "papers/801/2019/试题-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "07ef8ac5618265a5c31c9c381b0c9e9afc86a347732c052699d9f8703b1d8a26"
+    },
+    {
+      "old": "papers/reviewed/南方科技大学线性代数-2019-复核版.md",
+      "new": "papers/801/2019/试题及答案-复核版.md",
+      "kind": "复核稿",
+      "sha256_before": "d50b87e2c25bc9fed53aeafd5e80b7a054d171d297f2d4fd858c883fccd0d61a"
+    },
+    {
+      "old": "bank/核对-801-2019.md",
+      "new": "papers/801/2019/核对记录.md",
+      "kind": "核对报告",
+      "sha256_before": "db21c2ae843effadd04e4a99d0cefa42f45b6152d6c3e4ded8ed2d4115957b18"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2019-题目.md",
+      "new": "papers/801/2019/题目-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "94f0a377706c85ca79532130724c15aa9f61571d2242b3f01eccc253c1eafbc1"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2019-答案.md",
+      "new": "papers/801/2019/答案-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "4485fbc6db3d8773bad2543b70df77347f135aa18b3bf981359a2c2a9f09613f"
+    },
+    {
+      "old": "papers/originals/南方科技大学线性代数-2020.pdf",
+      "new": "papers/801/2020/试题原件.pdf",
+      "kind": "PDF",
+      "sha256_before": "5e032175691ed78cd3ff9c6f0e7f61fdbea6ce7b425f42c9900a941c68f07c4c"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学线性代数-2020.md",
+      "new": "papers/801/2020/试题-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "94b0f9195f89bcde2162bc87f554d236463ce34045cb6b674605f7d80eb2febb"
+    },
+    {
+      "old": "papers/reviewed/南方科技大学线性代数-2020-复核版.md",
+      "new": "papers/801/2020/试题及答案-复核版.md",
+      "kind": "复核稿",
+      "sha256_before": "b669cd77e3274ef9297445376b85100de4158208e7095a1870672a5d7ff059ef"
+    },
+    {
+      "old": "bank/核对-801-2020.md",
+      "new": "papers/801/2020/核对记录.md",
+      "kind": "核对报告",
+      "sha256_before": "95eddd97d47c79147c24bd1de40f4e259be392307f074510cf2df13a8d7a2a6d"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2020-题目.md",
+      "new": "papers/801/2020/题目-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "209b2bf730d67ba8f401380f4858a816bb9dc9f75dfc8f3702982ee940d474ac"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2020-答案.md",
+      "new": "papers/801/2020/答案-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "88fe5eae87283f82b83c205ea1860e06c694918892fe0b136b4b31c7cb70aa1c"
+    },
+    {
+      "old": "papers/originals/南方科技大学线性代数-2021.pdf",
+      "new": "papers/801/2021/试题原件.pdf",
+      "kind": "PDF",
+      "sha256_before": "1270d08b0f711c1cfdb7382f9fd24adb47701cc62025ff04788cc940ab76195c"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学线性代数-2021.md",
+      "new": "papers/801/2021/试题-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "55649cd0acfb6dd0b95743c5b7027347d2745bff11e3a08e731365a71356e5fa"
+    },
+    {
+      "old": "papers/reviewed/南方科技大学线性代数-2021-复核版.md",
+      "new": "papers/801/2021/试题及答案-复核版.md",
+      "kind": "复核稿",
+      "sha256_before": "9e552c08ddc2991774de5c1abc993e4401b0f56e2f7b41844e491578e771d289"
+    },
+    {
+      "old": "bank/核对-801-2021.md",
+      "new": "papers/801/2021/核对记录.md",
+      "kind": "核对报告",
+      "sha256_before": "c7f932c799cdfe903159c2d08f5cc3c66941482849dfd4a6e604535f82a05e8a"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2021-题目.md",
+      "new": "papers/801/2021/题目-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "45d12d73c512aa451e53a4c20b2af3a371e187dd920c9e4f0f779dfecfe6c94c"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2021-答案.md",
+      "new": "papers/801/2021/答案-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "e9995e41259e9723cbe7cba63b3dd173a1033816ca6cf2f1a3ac1c3165fb845f"
+    },
+    {
+      "old": "papers/originals/南方科技大学线性代数-2021-答案.pdf",
+      "new": "papers/801/2021/答案原件.pdf",
+      "kind": "PDF",
+      "sha256_before": "f10d036b312bf8b9c8e10c4daa0a4113f4b0e33a1fd07010dcd4026128d612ad"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学线性代数-2021-答案.md",
+      "new": "papers/801/2021/答案-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "0ae78464bbb5991412537dd13f12051926241452a5243c85abc7662ccca18037"
+    },
+    {
+      "old": "papers/originals/南方科技大学线性代数-2022.pdf",
+      "new": "papers/801/2022/试题原件.pdf",
+      "kind": "PDF",
+      "sha256_before": "7e2ff0f5018cfa3368f05ab24eaf61ea4c1ce26faaa45545f9e9d96f846494a3"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学线性代数-2022.md",
+      "new": "papers/801/2022/试题-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "10fb8031f6a589dc1ded30bd44f6df8d16a87144ae54ed12672b51c2602db609"
+    },
+    {
+      "old": "papers/reviewed/南方科技大学线性代数-2022-复核版.md",
+      "new": "papers/801/2022/试题及答案-复核版.md",
+      "kind": "复核稿",
+      "sha256_before": "d0d32f57e7d98483453c1b7985d25668744e4fb9e9e6cba3ab3d05e8a19da0e8"
+    },
+    {
+      "old": "bank/核对-801-2022.md",
+      "new": "papers/801/2022/核对记录.md",
+      "kind": "核对报告",
+      "sha256_before": "a8fecb17239aec6b13de4d5da28c430926caa031a88b1be1c2dc08176cf2dae7"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2022-题目.md",
+      "new": "papers/801/2022/题目-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "30c000b63e573a6905d0851e0308ceecd9392fab93897f34351d15283adb6013"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2022-答案.md",
+      "new": "papers/801/2022/答案-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "604d0ce4e355c28533ab55cd646241fe6079857716e1224bf70ced3eb4b69e3b"
+    },
+    {
+      "old": "papers/originals/南方科技大学线性代数-2023.pdf",
+      "new": "papers/801/2023/试题原件.pdf",
+      "kind": "PDF",
+      "sha256_before": "b757d3ddf4d5ef6d4f0f26b24b1cdba191e007167d58d650220d510f77f65a49"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学线性代数-2023.md",
+      "new": "papers/801/2023/试题-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "b8828b6b2465e1b9f6183d0b4e408d031e4bca51c249ceb10920a2e35d626d36"
+    },
+    {
+      "old": "papers/reviewed/南方科技大学线性代数-2023-复核版.md",
+      "new": "papers/801/2023/试题及答案-复核版.md",
+      "kind": "复核稿",
+      "sha256_before": "cdf484462bfcb05e5b146593a2c86723ab05285f4badee8a6303bdad9330b64b"
+    },
+    {
+      "old": "bank/核对-801-2023.md",
+      "new": "papers/801/2023/核对记录.md",
+      "kind": "核对报告",
+      "sha256_before": "a1c15a37fcae2884e363e7b392ae349106f4e88f1d4661f630f64848b79e6824"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2023-题目.md",
+      "new": "papers/801/2023/题目-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "40426e74ffdde133376f44c35a2f07d86b083bc3fd819068c906bdd2cda2406c"
+    },
+    {
+      "old": "papers/阅读版/高等代数-2023-答案.md",
+      "new": "papers/801/2023/答案-阅读版.md",
+      "kind": "阅读版",
+      "sha256_before": "189556381dcdf013a9f6ad99095c31f4152b1cfecc9d7e23383a2804dfb7a60f"
+    },
+    {
+      "old": "papers/originals/南方科技大学线性代数-2023-答案-缺一题答案.pdf",
+      "new": "papers/801/2023/答案原件-缺一题答案.pdf",
+      "kind": "PDF",
+      "sha256_before": "69e38aeafd7c0410c26d9518a8be1d6cbdcad9ee0dc07ca88851f6542fc6cb32"
+    },
+    {
+      "old": "papers/ocr-user-supplied/南方科技大学线性代数-2023-答案-缺一题答案.md",
+      "new": "papers/801/2023/答案-OCR.md",
+      "kind": "OCR",
+      "sha256_before": "ec241a3572074cce9723723f62ced380f649ddfda344e867485419990b43adfc"
+    },
+    {
+      "old": "papers/renders/la-2021-p1.png",
+      "new": "papers/801/2021/页面截图/la-2021-p1.png",
+      "kind": "截图",
+      "sha256_before": "9848c71eafd05fa2e1497b76641eff9dd00900c78eed1cc2872890fa664b4295"
+    },
+    {
+      "old": "papers/renders/la-2021-ans-p2.png",
+      "new": "papers/801/2021/页面截图/la-2021-ans-p2.png",
+      "kind": "截图",
+      "sha256_before": "80c45fe2400ef4ac2dc0f264641b508c64bd5cc838e7c3bee41845dbf58615eb"
+    },
+    {
+      "old": "papers/renders/la-2021-ans-p3.png",
+      "new": "papers/801/2021/页面截图/la-2021-ans-p3.png",
+      "kind": "截图",
+      "sha256_before": "f27a87b7391a5c1ded29befc797b6174ff4243aa0533000ceb35e6136901b042"
+    },
+    {
+      "old": "papers/renders/la-2021-ans-p1.png",
+      "new": "papers/801/2021/页面截图/la-2021-ans-p1.png",
+      "kind": "截图",
+      "sha256_before": "c0706f1eab274cb7795d51e3057bf958d549728089abcc3f3913c44bfa8874f3"
+    },
+    {
+      "old": "papers/renders/la-2021-ans-p4.png",
+      "new": "papers/801/2021/页面截图/la-2021-ans-p4.png",
+      "kind": "截图",
+      "sha256_before": "981c6664465ddc53c57b56fef8ba292ca3b0ac66f14b28cd4f36b36b23cb93d4"
+    },
+    {
+      "old": "papers/raw/南方科技大学线性代数-2023.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学线性代数-2023.md",
+      "kind": "旧文本",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "papers/raw/南方科技大学数学分析-2019-缺两道题.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学数学分析-2019-缺两道题.md",
+      "kind": "旧文本",
+      "sha256_before": "7ef613d63a179bbd17f4970d6d0aa7a638ccea2eb8c02518d4bb70ebc55fb549"
+    },
+    {
+      "old": "papers/raw/南方科技大学线性代数-2022.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学线性代数-2022.md",
+      "kind": "旧文本",
+      "sha256_before": "e70be7e695983669aff047bc8c4eedd3eef860e55d9962151959751d5b3df90a"
+    },
+    {
+      "old": "papers/raw/南方科技大学线性代数-2021-答案.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学线性代数-2021-答案.md",
+      "kind": "旧文本",
+      "sha256_before": "3d01e144e2fd809b575eb2c0dc44ebf8efc7f0f66bc98b653db5b6ffe215a012"
+    },
+    {
+      "old": "papers/raw/南方科技大学线性代数-2019.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学线性代数-2019.md",
+      "kind": "旧文本",
+      "sha256_before": "ae2803d7387a5c8c273051df1f05e2fa7cdae6fe996edc41db5a912969b109df"
+    },
+    {
+      "old": "papers/raw/南方科技大学线性代数-2023-答案-缺一题答案.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学线性代数-2023-答案-缺一题答案.md",
+      "kind": "旧文本",
+      "sha256_before": "545c38b0922de19734fbffde62792c37c2aef6a3216cfa472449173165220f7d"
+    },
+    {
+      "old": "papers/raw/南方科技大学数学分析-2020.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学数学分析-2020.md",
+      "kind": "旧文本",
+      "sha256_before": "0f2b65be8fc42d23f74fe5797507165c573a75a3be399810ecd97469df63d7c1"
+    },
+    {
+      "old": "papers/raw/南方科技大学数学分析-2022.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学数学分析-2022.md",
+      "kind": "旧文本",
+      "sha256_before": "6ffde72419317adde5e2b30436edac770846138159d88c943bc91a0d66d2e52c"
+    },
+    {
+      "old": "papers/raw/南方科技大学线性代数-2021.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学线性代数-2021.md",
+      "kind": "旧文本",
+      "sha256_before": "8fa2db2135fac5644cb848a8b3c17437da4eb7b9a5d2526871fb1c254df4bb91"
+    },
+    {
+      "old": "papers/raw/南方科技大学线性代数-2020.md",
+      "new": "papers/归档/旧抽取文本-raw/南方科技大学线性代数-2020.md",
+      "kind": "旧文本",
+      "sha256_before": "80eb50864e20f3228d4c232e3a60137b4f3b70ccc3897f777489a7b8989caa6b"
+    },
+    {
+      "old": "papers/clean/南方科技大学线性代数-2023.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学线性代数-2023.md",
+      "kind": "旧文本",
+      "sha256_before": "68da25c827b112fa4c03248db23d7d640c66da8fa29acbfdddbe2ddd822278b2"
+    },
+    {
+      "old": "papers/clean/南方科技大学数学分析-2019-缺两道题.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学数学分析-2019-缺两道题.md",
+      "kind": "旧文本",
+      "sha256_before": "5e8b814d61deffd2df0933de4036fa48f0b906e28f860b3c0a09de2178433ac9"
+    },
+    {
+      "old": "papers/clean/南方科技大学线性代数-2022.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学线性代数-2022.md",
+      "kind": "旧文本",
+      "sha256_before": "72d507bb54182300c12e1f35fc8da038479c0cf31596ab82d631b3ee9f36af41"
+    },
+    {
+      "old": "papers/clean/南方科技大学线性代数-2021-答案.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学线性代数-2021-答案.md",
+      "kind": "旧文本",
+      "sha256_before": "1c82af9a7b36ef153d790d977c6f0858d9c6401c19622a45e28fa715e16a871c"
+    },
+    {
+      "old": "papers/clean/南方科技大学线性代数-2019.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学线性代数-2019.md",
+      "kind": "旧文本",
+      "sha256_before": "ce9cc71754a6551767eaf3948b2ceaa7cc5a257014d868af180429f719f74a3c"
+    },
+    {
+      "old": "papers/clean/南方科技大学线性代数-2023-答案-缺一题答案.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学线性代数-2023-答案-缺一题答案.md",
+      "kind": "旧文本",
+      "sha256_before": "a6db489163209f90d894ed4e93f65c7cfd65c8a373cb3483b5fe3fc25b2cc89c"
+    },
+    {
+      "old": "papers/clean/南方科技大学数学分析-2020.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学数学分析-2020.md",
+      "kind": "旧文本",
+      "sha256_before": "45b555e34cbc6147f1a2e400124f9500bb7fbf6381b3cced7dcaa35a4645926f"
+    },
+    {
+      "old": "papers/clean/南方科技大学数学分析-2022.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学数学分析-2022.md",
+      "kind": "旧文本",
+      "sha256_before": "26fd7cd9f24cd911b1695d27e2cccd16d131677d6be2b73d60cf1cb231b0e96b"
+    },
+    {
+      "old": "papers/clean/南方科技大学线性代数-2021.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学线性代数-2021.md",
+      "kind": "旧文本",
+      "sha256_before": "67a9138c87d78a38640f53d80ae647934869bb25de41cbed9186ad5ff3157158"
+    },
+    {
+      "old": "papers/clean/南方科技大学线性代数-2020.md",
+      "new": "papers/归档/旧修复文本-clean/南方科技大学线性代数-2020.md",
+      "kind": "旧文本",
+      "sha256_before": "3cc40ce7175ddf18886ae21e632cadfe7f4a27b0360c3462cc8f73190bd0571d"
+    },
+    {
+      "old": "papers/原件迁移校验-20261027.json",
+      "new": "papers/归档/迁移校验记录/原件迁移校验-20261027.json",
+      "kind": "历史校验",
+      "sha256_before": "7343f87116fba37f4a02f5859ac10c7555a9d76132b7f40d23f17ca6870acf4b"
+    },
+    {
+      "old": "papers/ocr-user-supplied-校验-20261027.json",
+      "new": "papers/归档/迁移校验记录/ocr-user-supplied-校验-20261027.json",
+      "kind": "历史校验",
+      "sha256_before": "9818cb3f6134d4160aea2441883b16dede3d9936827bb534af70d7a6dd16f4b8"
+    }
+  ]
+}

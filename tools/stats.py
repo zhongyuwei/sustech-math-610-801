@@ -49,7 +49,7 @@ for sub,code in (("数分","610"),("高代","801")):
     for year in years[sub]:
         rs=[r for r in rows if r["科目"]==sub and r["年份"]==year]
         n=sum(r["有效题频"]=="是" for r in rs)
-        lines.append(f"| {sub} | {year} | {len(rs)} | {n} | {len(rs)-n} | [逐题记录](<../bank/核对-{code}-{year}.md>) |")
+        lines.append(f"| {sub} | {year} | {len(rs)} | {n} | {len(rs)-n} | [逐题记录](<../papers/{code}/{year}/核对记录.md>) |")
 lines+=[f"| 合计 | 8份试卷，2份答案不另计 | {len(rows)} | {len(valid)} | {len(excluded)} | |",""]
 
 block_names={}

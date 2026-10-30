@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""用户 OCR 逐卷计算证据；证明仍须读 bank/核对-*.md，不把抽查当证明。"""
+"""用户 OCR 逐卷计算证据；证明仍须读 papers/科目/年份/核对记录.md，不把抽查当证明。"""
 import argparse
 import sympy as s
 import mpmath as mp

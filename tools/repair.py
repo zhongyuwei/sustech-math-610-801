@@ -145,7 +145,7 @@ def main(paths: list[str]) -> None:
         return
 
     out_dir = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "papers", "clean"
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "papers", "处理中", "修复文本"
     )
     os.makedirs(out_dir, exist_ok=True)
 

@@ -10,6 +10,8 @@ root=Path(__file__).resolve().parent.parent
 data=json.loads(Path(sys.argv[1]).read_text())
 today=datetime.now().astimezone().strftime("%Y-%m-%d")
 path=root/"bank/题库.csv"
+code, year=data["paper"].split("-", 1)
+report=f"papers/{code}/{year}/核对记录.md"
 with path.open(newline="") as f:
     reader=csv.DictReader(f)
     fields=reader.fieldnames
@@ -27,7 +29,7 @@ for update in data["rows"]:
     row=byid[qid]
     assert "复核" not in update and "使用记录" not in update
     row.update(update)
-    row["核对记录"]="bank/核对-"+data["paper"]+".md"
+    row["核对记录"]=report
     assert row["可信度"] in ("完整题面","缺条件","仅考点")
     assert row["验证状态"] in ("未验证","sympy通过","双路一致","人工确认")
 assert all(set(row).issubset(fields) for row in rows), "CSV 存在多余列，拒绝写入"
@@ -37,7 +39,6 @@ with temporary.open("w",newline="") as f:
     writer.writeheader()
     writer.writerows(rows)
 temporary.replace(path)
-report="bank/核对-"+data["paper"]+".md"
 marker="逐卷核对 "+data["paper"]
 log=root/"bank/verify_log.md"
 text=log.read_text()
